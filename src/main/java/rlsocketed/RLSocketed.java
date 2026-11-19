@@ -10,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import rlsocketed.activator.DodgeActivator;
 import rlsocketed.condition.BloodmoonCondition;
+import rlsocketed.condition.SeasonCondition;
 import rlsocketed.config.DefaultJsonAddons;
 import rlsocketed.config.ForgeConfig;
 import rlsocketed.gemeffects.DodgeForceEffect;
@@ -55,6 +56,9 @@ public class RLSocketed {
         }
         if(Loader.isModLoaded("bloodmoon")) {
             SocketedUtil.registerCondition(BloodmoonCondition.TYPE_NAME, BloodmoonCondition.class, RLSocketed.MODID);
+        }
+        if(Loader.isModLoaded("sereneseasons")) {
+            SocketedUtil.registerCondition(SeasonCondition.TYPE_NAME, SeasonCondition.class, RLSocketed.MODID);
         }
 
         new ItemTypeContainer("mujmajnkraftsbettersurvival", "BS_WEAPON",
