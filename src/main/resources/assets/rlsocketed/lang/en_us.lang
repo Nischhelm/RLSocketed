@@ -4,6 +4,8 @@ rlsocketed.tooltip.effect.temperature.pos=+%d Warmth
 rlsocketed.tooltip.effect.temperature.neg=+%d Cooling
 rlsocketed.tooltip.effect.thirst.pos=Replenishes %d Thirst
 rlsocketed.tooltip.effect.thirst.neg=Draws %d Thirst
+rlsocketed.tooltip.effect.evolutionpoints.pos=+%d Evolution Points
+rlsocketed.tooltip.effect.evolutionpoints.neg=-%d Evolution Points
 
 rlsocketed.tooltip.default.sugar=Get out of dodge!
 rlsocketed.tooltip.default.blaze_powder=Farting in your general direction

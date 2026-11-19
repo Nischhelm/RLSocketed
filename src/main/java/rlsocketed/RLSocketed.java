@@ -15,6 +15,7 @@ import rlsocketed.condition.SeasonCondition;
 import rlsocketed.config.DefaultJsonAddons;
 import rlsocketed.config.ForgeConfig;
 import rlsocketed.gemeffects.DodgeForceEffect;
+import rlsocketed.gemeffects.EvolutionPointsEffect;
 import rlsocketed.gemeffects.TemperatureEffect;
 import rlsocketed.gemeffects.ThirstEffect;
 import socketed.api.util.ItemMatcherType;
@@ -63,6 +64,7 @@ public class RLSocketed {
         }
         if(Loader.isModLoaded("srparasites")) {
             SocketedUtil.registerCondition(EvolutionPhaseCondition.TYPE_NAME, EvolutionPhaseCondition.class, RLSocketed.MODID);
+            SocketedUtil.registerEffectType(EvolutionPointsEffect.TYPE_NAME, EvolutionPointsEffect.class, RLSocketed.MODID);
         }
 
         new ItemTypeContainer("mujmajnkraftsbettersurvival", "BS_WEAPON",
