@@ -86,6 +86,7 @@ dependencies {
     implementation fg.deobf("curse.maven:serene-seasons-291874:2799213")
     implementation fg.deobf("curse.maven:srparasites-348025:5370258")
     implementation fg.deobf("curse.maven:srpmixins-1119777:9532132")
+    implementation fg.deobf("curse.maven:champions-307152:3177947")
 }
 
 mixin {

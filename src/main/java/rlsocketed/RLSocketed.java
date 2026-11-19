@@ -12,6 +12,7 @@ import rlsocketed.activator.DodgeActivator;
 import rlsocketed.condition.BloodmoonCondition;
 import rlsocketed.condition.EvolutionPhaseCondition;
 import rlsocketed.condition.SeasonCondition;
+import rlsocketed.condition.SpecialMobCondition;
 import rlsocketed.config.DefaultJsonAddons;
 import rlsocketed.config.ForgeConfig;
 import rlsocketed.gemeffects.DodgeForceEffect;
@@ -66,6 +67,8 @@ public class RLSocketed {
             SocketedUtil.registerCondition(EvolutionPhaseCondition.TYPE_NAME, EvolutionPhaseCondition.class, RLSocketed.MODID);
             SocketedUtil.registerEffectType(EvolutionPointsEffect.TYPE_NAME, EvolutionPointsEffect.class, RLSocketed.MODID);
         }
+
+        SocketedUtil.registerCondition(SpecialMobCondition.TYPE_NAME, SpecialMobCondition.class, RLSocketed.MODID);
 
         new ItemTypeContainer("mujmajnkraftsbettersurvival", "BS_WEAPON",
                 "com.mujmajnkraft.bettersurvival.items.ItemDagger",
