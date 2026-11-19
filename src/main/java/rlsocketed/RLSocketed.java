@@ -10,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import rlsocketed.activator.DodgeActivator;
 import rlsocketed.condition.BloodmoonCondition;
+import rlsocketed.condition.EvolutionPhaseCondition;
 import rlsocketed.condition.SeasonCondition;
 import rlsocketed.config.DefaultJsonAddons;
 import rlsocketed.config.ForgeConfig;
@@ -59,6 +60,9 @@ public class RLSocketed {
         }
         if(Loader.isModLoaded("sereneseasons")) {
             SocketedUtil.registerCondition(SeasonCondition.TYPE_NAME, SeasonCondition.class, RLSocketed.MODID);
+        }
+        if(Loader.isModLoaded("srparasites")) {
+            SocketedUtil.registerCondition(EvolutionPhaseCondition.TYPE_NAME, EvolutionPhaseCondition.class, RLSocketed.MODID);
         }
 
         new ItemTypeContainer("mujmajnkraftsbettersurvival", "BS_WEAPON",
