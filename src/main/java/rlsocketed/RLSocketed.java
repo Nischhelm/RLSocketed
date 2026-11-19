@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import rlsocketed.activator.DodgeActivator;
+import rlsocketed.condition.BloodmoonCondition;
 import rlsocketed.config.DefaultJsonAddons;
 import rlsocketed.config.ForgeConfig;
 import rlsocketed.gemeffects.DodgeForceEffect;
@@ -51,6 +52,9 @@ public class RLSocketed {
             SocketedUtil.registerEffectType(TemperatureEffect.TYPE_NAME, TemperatureEffect.class, RLSocketed.MODID);
             SocketedUtil.registerEffectType(ThirstEffect.TYPE_NAME, ThirstEffect.class, RLSocketed.MODID);
             TemperatureRegistry.registerModifier(new TemperatureEffect.Modifier());
+        }
+        if(Loader.isModLoaded("bloodmoon")) {
+            SocketedUtil.registerCondition(BloodmoonCondition.TYPE_NAME, BloodmoonCondition.class, RLSocketed.MODID);
         }
 
         new ItemTypeContainer("mujmajnkraftsbettersurvival", "BS_WEAPON",

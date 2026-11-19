@@ -82,6 +82,7 @@ dependencies {
     implementation fg.deobf("curse.maven:fnars-roguelike-dungeons-373157:5688058")
     implementation fg.deobf("curse.maven:recurrent-complex-223150:5615733")
     implementation fg.deobf("curse.maven:atomicstrykers-battle-towers-227877:2817288")
+    implementation fg.deobf("curse.maven:bloodmoon-226321:2537917")
 }
 
 mixin {
