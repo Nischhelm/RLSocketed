@@ -1,5 +1,6 @@
 rlsocketed.tooltip.activator.dodge=On Dodge
 rlsocketed.tooltip.effect.dodgeforce=Dodge Force %s
+rlsocketed.tooltip.effect.dodgecooldown=Dodge Cooldown %s
 rlsocketed.tooltip.effect.temperature.pos=+%d Warmth
 rlsocketed.tooltip.effect.temperature.neg=+%d Cooling
 rlsocketed.tooltip.effect.thirst.pos=Replenishes %d Thirst

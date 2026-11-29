@@ -16,6 +16,7 @@ import rlsocketed.condition.SeasonCondition;
 import rlsocketed.condition.SpecialMobCondition;
 import rlsocketed.config.DefaultJsonAddons;
 import rlsocketed.config.ForgeConfig;
+import rlsocketed.gemeffects.DodgeCooldownEffect;
 import rlsocketed.gemeffects.DodgeForceEffect;
 import rlsocketed.gemeffects.EvolutionPointsEffect;
 import rlsocketed.gemeffects.TemperatureEffect;
@@ -53,6 +54,7 @@ public class RLSocketed {
             MinecraftForge.EVENT_BUS.register(DodgeCooldownHandler.class);
             SocketedUtil.registerActivator(DodgeActivator.TYPE_NAME, DodgeActivator.class, RLSocketed.MODID);
             SocketedUtil.registerEffectType(DodgeForceEffect.TYPE_NAME, DodgeForceEffect.class, RLSocketed.MODID);
+            SocketedUtil.registerEffectType(DodgeCooldownEffect.TYPE_NAME, DodgeCooldownEffect.class, RLSocketed.MODID);
         }
         if(Loader.isModLoaded("simpledifficulty")) {
             SocketedUtil.registerEffectType(TemperatureEffect.TYPE_NAME, TemperatureEffect.class, RLSocketed.MODID);
