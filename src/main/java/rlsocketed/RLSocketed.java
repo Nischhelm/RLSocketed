@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import rlsocketed.activator.DodgeActivator;
+import rlsocketed.compat.DodgeCooldownHandler;
 import rlsocketed.condition.BloodmoonCondition;
 import rlsocketed.condition.EvolutionPhaseCondition;
 import rlsocketed.condition.SeasonCondition;
@@ -49,6 +50,7 @@ public class RLSocketed {
     public static void init(FMLInitializationEvent event) {
         if(Loader.isModLoaded("elenaidodge")) {
             MinecraftForge.EVENT_BUS.register(DodgeActivator.EventHandler.class);
+            MinecraftForge.EVENT_BUS.register(DodgeCooldownHandler.class);
             SocketedUtil.registerActivator(DodgeActivator.TYPE_NAME, DodgeActivator.class, RLSocketed.MODID);
             SocketedUtil.registerEffectType(DodgeForceEffect.TYPE_NAME, DodgeForceEffect.class, RLSocketed.MODID);
         }

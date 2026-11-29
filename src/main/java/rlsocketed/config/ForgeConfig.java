@@ -30,6 +30,19 @@ public class ForgeConfig {
         put("DEFILED", 1);
     }};
 
+    @Config.Name("Elenai Dodge")
+    public static ElenaiDodgeConfig elenaidodge = new ElenaiDodgeConfig();
+
+    public static class ElenaiDodgeConfig {
+        @Config.Comment({
+                "Dodge cooldowns are tracked on the server, dodges requested before the cooldown ran out are rejected.",
+                "How many ticks too early a dodge is still allowed, to not reject dodges of players with unstable connections."
+        })
+        @Config.Name("Server Cooldown Tolerance")
+        @Config.RangeInt(min = 0)
+        public int cooldownTolerance = 2;
+    }
+
     @Config.Name("Infernal Mobs")
     public static InfernalMobsConfig infernal = new InfernalMobsConfig();
 

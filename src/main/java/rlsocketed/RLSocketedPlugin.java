@@ -18,6 +18,7 @@ public class RLSocketedPlugin implements IFMLLoadingPlugin {
         FermiumRegistryAPI.enqueueMixin(true, "mixins.rlsocketed.roguelike.json", () -> Loader.isModLoaded("roguelike"));
         FermiumRegistryAPI.enqueueMixin(true, "mixins.rlsocketed.reccomplex.json", () -> Loader.isModLoaded("reccomplex"));
         FermiumRegistryAPI.enqueueMixin(true, "mixins.rlsocketed.battletowers.json", () -> Loader.isModLoaded("battletowers"));
+        FermiumRegistryAPI.enqueueMixin(true, "mixins.rlsocketed.elenaidodge.json", () -> Loader.isModLoaded("elenaidodge"));
     }
 
     @Override
