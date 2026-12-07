@@ -21,32 +21,32 @@ public class RLSocketedAddon implements ISocketedAddon {
 
     @Override
     public String getModId() {
-        return RLSocketed.MODID;
+        return Tags.MODID;
     }
 
     @Override
     public void registerTypes() {
         if(Loader.isModLoaded("elenaidodge")) {
-            SocketedUtil.registerActivator(DodgeActivator.TYPE_NAME, DodgeActivator.class, RLSocketed.MODID);
-            SocketedUtil.registerEffectType(DodgeForceEffect.TYPE_NAME, DodgeForceEffect.class, RLSocketed.MODID);
-            SocketedUtil.registerEffectType(DodgeCooldownEffect.TYPE_NAME, DodgeCooldownEffect.class, RLSocketed.MODID);
+            SocketedUtil.registerActivator(DodgeActivator.TYPE_NAME, DodgeActivator.class, Tags.MODID);
+            SocketedUtil.registerEffectType(DodgeForceEffect.TYPE_NAME, DodgeForceEffect.class, Tags.MODID);
+            SocketedUtil.registerEffectType(DodgeCooldownEffect.TYPE_NAME, DodgeCooldownEffect.class, Tags.MODID);
         }
         if(Loader.isModLoaded("simpledifficulty")) {
-            SocketedUtil.registerEffectType(TemperatureEffect.TYPE_NAME, TemperatureEffect.class, RLSocketed.MODID);
-            SocketedUtil.registerEffectType(ThirstEffect.TYPE_NAME, ThirstEffect.class, RLSocketed.MODID);
+            SocketedUtil.registerEffectType(TemperatureEffect.TYPE_NAME, TemperatureEffect.class, Tags.MODID);
+            SocketedUtil.registerEffectType(ThirstEffect.TYPE_NAME, ThirstEffect.class, Tags.MODID);
         }
         if(Loader.isModLoaded("bloodmoon")) {
-            SocketedUtil.registerCondition(BloodmoonCondition.TYPE_NAME, BloodmoonCondition.class, RLSocketed.MODID);
+            SocketedUtil.registerCondition(BloodmoonCondition.TYPE_NAME, BloodmoonCondition.class, Tags.MODID);
         }
         if(Loader.isModLoaded("sereneseasons")) {
-            SocketedUtil.registerCondition(SeasonCondition.TYPE_NAME, SeasonCondition.class, RLSocketed.MODID);
+            SocketedUtil.registerCondition(SeasonCondition.TYPE_NAME, SeasonCondition.class, Tags.MODID);
         }
         if(Loader.isModLoaded("srparasites")) {
-            SocketedUtil.registerCondition(EvolutionPhaseCondition.TYPE_NAME, EvolutionPhaseCondition.class, RLSocketed.MODID);
-            SocketedUtil.registerEffectType(EvolutionPointsEffect.TYPE_NAME, EvolutionPointsEffect.class, RLSocketed.MODID);
+            SocketedUtil.registerCondition(EvolutionPhaseCondition.TYPE_NAME, EvolutionPhaseCondition.class, Tags.MODID);
+            SocketedUtil.registerEffectType(EvolutionPointsEffect.TYPE_NAME, EvolutionPointsEffect.class, Tags.MODID);
         }
 
-        SocketedUtil.registerCondition(SpecialMobCondition.TYPE_NAME, SpecialMobCondition.class, RLSocketed.MODID);
+        SocketedUtil.registerCondition(SpecialMobCondition.TYPE_NAME, SpecialMobCondition.class, Tags.MODID);
     }
 
     @Override
@@ -73,7 +73,7 @@ public class RLSocketedAddon implements ISocketedAddon {
         try {
             SocketedUtil.registerForcedItemType(typeName, ItemMatcherType.CLASS.createMatcher(String.join(",", classNames)), ForgeConfig.itemTypeRolls.get(typeName));
         } catch(IllegalArgumentException e) {
-            RLSocketed.LOGGER.warn("Could not register socketable item type {}, none of its item classes were found", typeName);
+            Tags.LOGGER.warn("Could not register socketable item type {}, none of its item classes were found", typeName);
         }
     }
 }

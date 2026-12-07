@@ -7,7 +7,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
-import rlsocketed.RLSocketed;
+import rlsocketed.Tags;
 import socketed.SocketedCommon;
 import socketed.api.common.effectscache.EffectsCacheHandler;
 import socketed.api.common.effectscache.IEffectsCache;
@@ -67,7 +67,7 @@ public class TemperatureEffect extends GenericGemEffect {
 
         @Override
         public String getName() {
-            return RLSocketed.MODID + ":gems";
+            return Tags.MODID + ":gems";
         }
     }
 }

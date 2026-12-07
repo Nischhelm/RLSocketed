@@ -7,13 +7,13 @@ import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import rlsocketed.RLSocketed;
+import rlsocketed.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@Config(modid = RLSocketed.MODID)
-@MixinConfig(name = RLSocketed.MODID, classloadEarly = true)
+@Config(modid = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ForgeConfig {
 
     static {
@@ -213,7 +213,7 @@ public class ForgeConfig {
             for(String line : lines) {
                 String[] arr = line.split(",");
                 if(arr.length != 3) {
-                    RLSocketed.LOGGER.warn("Invalid Recurrent Complex socket override \"{}\", expected pattern: name, chance, max sockets", line);
+                    Tags.LOGGER.warn("Invalid Recurrent Complex socket override \"{}\", expected pattern: name, chance, max sockets", line);
                     continue;
                 }
                 try {
@@ -223,7 +223,7 @@ public class ForgeConfig {
                     chances.put(name, chance);
                     maxSockets.put(name, max);
                 } catch(NumberFormatException e) {
-                    RLSocketed.LOGGER.warn("Invalid Recurrent Complex socket override \"{}\", could not parse chance or max sockets", line);
+                    Tags.LOGGER.warn("Invalid Recurrent Complex socket override \"{}\", could not parse chance or max sockets", line);
                 }
             }
         }
@@ -242,8 +242,8 @@ public class ForgeConfig {
         
         @SubscribeEvent
         public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
-            if(event.getModID().equals(RLSocketed.MODID)) {
-                ConfigManager.sync(RLSocketed.MODID, Config.Type.INSTANCE);
+            if(event.getModID().equals(Tags.MODID)) {
+                ConfigManager.sync(Tags.MODID, Config.Type.INSTANCE);
                 ForgeConfig.reset();
             }
         }
