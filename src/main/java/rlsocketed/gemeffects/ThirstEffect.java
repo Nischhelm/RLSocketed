@@ -3,10 +3,11 @@ package rlsocketed.gemeffects;
 import com.charles445.simpledifficulty.api.SDCapabilities;
 import com.charles445.simpledifficulty.api.thirst.IThirstCapability;
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import socketed.Socketed;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -27,9 +28,10 @@ public class ThirstEffect extends ActivatableGemEffect {
         this.amount = amount;
     }
 
+
     @Override
-    public String getTooltipString() {
-        return I18n.format("rlsocketed.tooltip.effect.thirst." + (amount > 0 ? "pos" : "neg"), Math.abs(amount));
+    public ITextComponent getTooltipComponent() {
+        return new TextComponentTranslation("rlsocketed.tooltip.effect.thirst." + (amount > 0 ? "pos" : "neg"), Math.abs(amount));
     }
 
     @Override
@@ -48,7 +50,7 @@ public class ThirstEffect extends ActivatableGemEffect {
     public boolean validate() {
         if (!super.validate()) return false;
         if (this.amount == null) {
-            Socketed.LOGGER.warn("Invalid {} Effect, amount is null", this.getTypeName());
+            SocketedCommon.LOGGER.warn("Invalid {} Effect, amount is null", this.getTypeName());
             return false;
         } else {
             return true;

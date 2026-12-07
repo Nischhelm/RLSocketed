@@ -6,8 +6,8 @@ import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.socketable.ISocketable;
+import socketed.api.common.socketable.SocketableHandler;
 import socketed.api.socket.TieredSocket;
 
 @Mixin(BaseCreatureEntity.class)
@@ -18,7 +18,7 @@ public class BaseCreatureEntityMixin {
     )
     private ItemStack rlsocketed_lycanitesMobsBaseCreatureEntity_dropFewItems(ItemStack itemStack){
         if(itemStack.getItem() instanceof ItemEquipmentPart){
-            ICapabilitySocketable sockets = itemStack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+            ISocketable sockets = SocketableHandler.get(itemStack);
             //Always give lyca tool parts one tier 2 socket
             if(sockets != null) sockets.addSocket(new TieredSocket(2));
         }

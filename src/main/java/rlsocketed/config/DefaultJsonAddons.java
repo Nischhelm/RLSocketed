@@ -12,7 +12,7 @@ import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.target.GenericTarget;
 import socketed.api.socket.gem.effect.slot.ISlotType;
 import socketed.api.socket.gem.effect.slot.SocketedSlotTypes;
-import socketed.common.config.DefaultJsonConfig;
+import socketed.api.util.SocketedUtil;
 import socketed.common.socket.gem.effect.activatable.activator.PassiveActivator;
 import socketed.common.socket.gem.effect.activatable.condition.ChanceCondition;
 import socketed.common.socket.gem.effect.activatable.target.SelfAOETarget;
@@ -30,7 +30,7 @@ public abstract class DefaultJsonAddons {
 
         if(Loader.isModLoaded("elenaidodge")) {
             if(hasExpansion) {
-                DefaultJsonConfig.registerDefaultGemType("sugar", new GemType("rlsocketed.tooltip.default.sugar", 0, TextFormatting.WHITE,
+                SocketedUtil.registerDefaultGemType("sugar", new GemType("rlsocketed.tooltip.default.sugar", 0, TextFormatting.WHITE,
                         Collections.singletonList(StandardExpansion.potion(
                                 SocketedSlotTypes.FEET,
                                 new DodgeActivator(null),
@@ -60,13 +60,13 @@ public abstract class DefaultJsonAddons {
                     1.5D,
                     null
             ));
-            DefaultJsonConfig.registerDefaultGemType("blaze_powder", new GemType("rlsocketed.tooltip.default.blaze_powder", 0, TextFormatting.RED,
+            SocketedUtil.registerDefaultGemType("blaze_powder", new GemType("rlsocketed.tooltip.default.blaze_powder", 0, TextFormatting.RED,
                     blazeEffects,
                     Collections.singletonList(new ItemFilter("blaze_powder", 0, false))));
         }
 
         if(Loader.isModLoaded("simpledifficulty")) {
-            DefaultJsonConfig.registerDefaultGemType("wool", new GemType("rlsocketed.tooltip.default.wool", 0, TextFormatting.GOLD,
+            SocketedUtil.registerDefaultGemType("wool", new GemType("rlsocketed.tooltip.default.wool", 0, TextFormatting.GOLD,
                     Collections.singletonList(
                             new TemperatureEffect(
                                     SocketedSlotTypes.BODY,
@@ -75,7 +75,7 @@ public abstract class DefaultJsonAddons {
                     ),
                     Collections.singletonList(new ItemFilter("wool", 0, false))));
 
-            DefaultJsonConfig.registerDefaultGemType("ice", new GemType("rlsocketed.tooltip.default.ice", 0, TextFormatting.AQUA,
+            SocketedUtil.registerDefaultGemType("ice", new GemType("rlsocketed.tooltip.default.ice", 0, TextFormatting.AQUA,
                     Collections.singletonList(
                             new TemperatureEffect(
                                     SocketedSlotTypes.BODY,
@@ -101,7 +101,7 @@ public abstract class DefaultJsonAddons {
                     600,
                     "rlsocketed.tooltip.default.water.tooltip.2"
             ));
-            DefaultJsonConfig.registerDefaultGemType("water_bucket", new GemType("rlsocketed.tooltip.default.water", 0, TextFormatting.AQUA,
+            SocketedUtil.registerDefaultGemType("water_bucket", new GemType("rlsocketed.tooltip.default.water", 0, TextFormatting.AQUA,
                     waterEffects,
                     Collections.singletonList(new ItemFilter("water_bucket", 0, false))));
         }

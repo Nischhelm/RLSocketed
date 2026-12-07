@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import socketed.api.common.capabilities.socketable.CapabilitySocketableHandler;
-import socketed.api.common.capabilities.socketable.ICapabilitySocketable;
+import socketed.api.common.socketable.ISocketable;
+import socketed.api.common.socketable.SocketableHandler;
 import socketed.api.socket.GenericSocket;
 
 @Mixin(EquipmentForgeContainer.class)
@@ -38,8 +38,8 @@ public abstract class EquipmentForgeContainerMixin {
         //if(this.equipmentForge.getWorld().isRemote) return;
 
         //assemble lyca tool from parts
-        ICapabilitySocketable equipSockets = equipmentStack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
-        ICapabilitySocketable partSockets = equipmentPartStack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+        ISocketable equipSockets = SocketableHandler.get(equipmentStack);
+        ISocketable partSockets = SocketableHandler.get(equipmentPartStack);
         if(equipSockets == null || partSockets == null) return;
 
         NBTTagCompound stackTags = equipmentStack.getTagCompound();
@@ -72,14 +72,12 @@ public abstract class EquipmentForgeContainerMixin {
         //if(this.equipmentForge.getWorld().isRemote) return partStackList;
 
         ItemStack equipmentStack = slotEquipment.getStack();
-        ICapabilitySocketable equipSockets = equipmentStack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+        ISocketable equipSockets = SocketableHandler.get(equipmentStack);
         if(equipSockets == null) return partStackList;
 
         //Resetting all sockets of the parts
         for(ItemStack stack : partStackList){
-            ICapabilitySocketable partSockets = stack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
-            if(partSockets == null) continue;
-            partSockets.resetCap();
+            if(stack.hasTagCompound()) stack.getTagCompound().removeTag(SocketableHandler.TAG_KEY);
         }
 
         NBTTagCompound stackTags = equipmentStack.getTagCompound();
@@ -91,7 +89,7 @@ public abstract class EquipmentForgeContainerMixin {
         //if there are, we just ignore the remaining entries in the index list
         for(int i = 0; i < Math.min(indexList.tagCount(), equipSockets.getSocketCount()); i++){
             int partIndex = indexList.getIntAt(i);
-            ICapabilitySocketable partSockets = partStackList.get(partIndex).getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+            ISocketable partSockets = SocketableHandler.get(partStackList.get(partIndex));
             if(partSockets == null) continue;
             //todo: maybe a problem to not have a copy here?
             // since on part.addSocket the socket inside the tool to be disassembled would get manipulated via part.refreshCombinations
@@ -106,7 +104,7 @@ public abstract class EquipmentForgeContainerMixin {
                     lastNonEmptyPartStack = partStack;
             }
 
-            ICapabilitySocketable partSockets = lastNonEmptyPartStack.getCapability(CapabilitySocketableHandler.CAP_SOCKETABLE, null);
+            ISocketable partSockets = SocketableHandler.get(lastNonEmptyPartStack);
             if(partSockets == null) return partStackList;
 
             for(int i = indexList.tagCount(); i < equipSockets.getSocketCount(); i++) {

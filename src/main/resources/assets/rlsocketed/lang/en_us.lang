@@ -1,12 +1,12 @@
 rlsocketed.tooltip.activator.dodge=On Dodge
 rlsocketed.tooltip.effect.dodgeforce=Dodge Force %s
 rlsocketed.tooltip.effect.dodgecooldown=Dodge Cooldown %s
-rlsocketed.tooltip.effect.temperature.pos=+%d Warmth
-rlsocketed.tooltip.effect.temperature.neg=+%d Cooling
-rlsocketed.tooltip.effect.thirst.pos=Replenishes %d Thirst
-rlsocketed.tooltip.effect.thirst.neg=Draws %d Thirst
-rlsocketed.tooltip.effect.evolutionpoints.pos=+%d Evolution Points
-rlsocketed.tooltip.effect.evolutionpoints.neg=-%d Evolution Points
+rlsocketed.tooltip.effect.temperature.pos=+%s Warmth
+rlsocketed.tooltip.effect.temperature.neg=+%s Cooling
+rlsocketed.tooltip.effect.thirst.pos=Replenishes %s Thirst
+rlsocketed.tooltip.effect.thirst.neg=Draws %s Thirst
+rlsocketed.tooltip.effect.evolutionpoints.pos=+%s Evolution Points
+rlsocketed.tooltip.effect.evolutionpoints.neg=-%s Evolution Points
 
 rlsocketed.tooltip.default.sugar=Get out of dodge!
 rlsocketed.tooltip.default.blaze_powder=Farting in your general direction

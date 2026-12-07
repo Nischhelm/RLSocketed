@@ -8,7 +8,7 @@ import sereneseasons.api.season.ISeasonState;
 import sereneseasons.api.season.Season;
 import sereneseasons.api.season.SeasonHelper;
 import sereneseasons.config.SeasonsConfig;
-import socketed.Socketed;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 
@@ -49,8 +49,8 @@ public class SeasonCondition extends GenericCondition {
      */
     @Override
     public boolean validate() {
-        if(this.season == null && this.subSeason == null) Socketed.LOGGER.warn("Invalid {} Condition, must define either Season (SPRING, SUMMER, AUTUMN, WINTER) or Sub Season (EARLY_SPRING, MID_SPRING, ..., LATE_WINTER)", this.getTypeName());
-        else if(this.season != null && this.subSeason != null) Socketed.LOGGER.warn("Invalid {} Condition, can only define one of Season or Sub Season", this.getTypeName());
+        if(this.season == null && this.subSeason == null) SocketedCommon.LOGGER.warn("Invalid {} Condition, must define either Season (SPRING, SUMMER, AUTUMN, WINTER) or Sub Season (EARLY_SPRING, MID_SPRING, ..., LATE_WINTER)", this.getTypeName());
+        else if(this.season != null && this.subSeason != null) SocketedCommon.LOGGER.warn("Invalid {} Condition, can only define one of Season or Sub Season", this.getTypeName());
         else return true;
         return false;
     }

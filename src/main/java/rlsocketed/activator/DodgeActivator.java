@@ -1,18 +1,16 @@
 package rlsocketed.activator;
 
 import com.elenai.elenaidodge.api.DodgeEvent;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import socketed.api.common.capabilities.effectscache.CapabilityEffectsCacheHandler;
-import socketed.api.common.capabilities.effectscache.ICapabilityEffectsCache;
-import socketed.api.socket.gem.effect.GenericGemEffect;
+import rlsocketed.callback.DodgeCallback;
+import socketed.api.common.effectscache.EffectsCacheHandler;
+import socketed.api.common.effectscache.IEffectsCache;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
-import socketed.api.socket.gem.effect.activatable.callback.GenericEventCallback;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.GenericCondition;
 
@@ -25,10 +23,9 @@ public class DodgeActivator extends GenericActivator {
         super(condition);
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public String getTooltipString() {
-        return I18n.format("rlsocketed.tooltip.activator.dodge");
+    public ITextComponent getTooltipComponent() {
+        return new TextComponentTranslation("rlsocketed.tooltip.activator.dodge");
     }
 
     @Override
@@ -58,18 +55,12 @@ public class DodgeActivator extends GenericActivator {
 
             EntityPlayer player = event.getPlayer();
 
-            ICapabilityEffectsCache cachedEffects = player.getCapability(CapabilityEffectsCacheHandler.CAP_EFFECTS_CACHE, null);
+            IEffectsCache cachedEffects = EffectsCacheHandler.get(player);
             if(cachedEffects == null) return;
 
-            for(GenericGemEffect effect : cachedEffects.getActiveEffects()) {
-                if(effect instanceof ActivatableGemEffect) {
-                    ActivatableGemEffect activatableGemEffect = (ActivatableGemEffect)effect;
-                    if(activatableGemEffect.getActivator() instanceof DodgeActivator) {
-                        DodgeActivator activator = (DodgeActivator)activatableGemEffect.getActivator();
-                        GenericEventCallback<DodgeEvent.ServerDodgeEvent> callable = new GenericEventCallback<>(event);
-                        activator.attemptDodgeActivation(activatableGemEffect, callable, player);
-                    }
-                }
+            DodgeCallback callback = new DodgeCallback(event);
+            for(ActivatableGemEffect effect : cachedEffects.getEffectsForActivator(DodgeActivator.class)) {
+                ((DodgeActivator)effect.getActivator()).attemptDodgeActivation(effect, callback, player);
             }
         }
     }

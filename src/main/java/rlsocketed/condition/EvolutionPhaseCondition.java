@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import rlsocketed.compat.SRPCompat;
-import socketed.Socketed;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
 import socketed.api.socket.gem.effect.activatable.condition.ComparingCondition;
 
@@ -36,7 +36,7 @@ public class EvolutionPhaseCondition extends ComparingCondition {
     @Override
     public boolean validate() {
         if(super.validate()) {
-            if(this.phase == null) Socketed.LOGGER.warn("Invalid {} Condition, must define phase", this.getTypeName());
+            if(this.phase == null) SocketedCommon.LOGGER.warn("Invalid {} Condition, must define phase", this.getTypeName());
             else return true;
         }
         return false;

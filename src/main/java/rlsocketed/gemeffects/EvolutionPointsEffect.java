@@ -1,13 +1,12 @@
 package rlsocketed.gemeffects;
 
 import com.google.gson.annotations.SerializedName;
-import net.minecraft.client.resources.I18n;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 import rlsocketed.compat.SRPCompat;
-import socketed.Socketed;
+import socketed.SocketedCommon;
 import socketed.api.socket.gem.effect.activatable.ActivatableGemEffect;
 import socketed.api.socket.gem.effect.activatable.activator.GenericActivator;
 import socketed.api.socket.gem.effect.activatable.callback.IEffectCallback;
@@ -28,10 +27,9 @@ public class EvolutionPointsEffect extends ActivatableGemEffect {
         this.amount = amount;
     }
 
-    @SideOnly(Side.CLIENT)
     @Override
-    public String getTooltipString() {
-        return I18n.format("rlsocketed.tooltip.effect.evolutionpoints." + (amount > 0 ? "pos" : "neg"), Math.abs(amount));
+    public ITextComponent getTooltipComponent() {
+        return new TextComponentTranslation("rlsocketed.tooltip.effect.evolutionpoints." + (amount > 0 ? "pos" : "neg"), Math.abs(amount));
     }
 
     //Changes the points of the evolution data at the target's position, SRP decides whether points can be gained or lost
@@ -50,7 +48,7 @@ public class EvolutionPointsEffect extends ActivatableGemEffect {
     public boolean validate() {
         if(!super.validate()) return false;
         if(this.amount == null || this.amount == 0) {
-            Socketed.LOGGER.warn("Invalid {} Effect, amount must be defined and not 0", this.getTypeName());
+            SocketedCommon.LOGGER.warn("Invalid {} Effect, amount must be defined and not 0", this.getTypeName());
             return false;
         }
         return true;
