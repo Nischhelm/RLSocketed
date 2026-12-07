@@ -13,11 +13,20 @@ public class SRPCompat {
      * SRPMixins can split the evolution data per player or per chunk
      */
     public static SRPSaveData getSaveData(EntityLivingBase entity) {
-        if(SRPMIXINS) return SRPSaveDataInterface.get(entity.world, entity instanceof EntityPlayer ? (EntityPlayer) entity : null, entity.getPosition());
+        if(SRPMIXINS) return SRPMixinsCompat.getSaveData(entity);
         return SRPSaveData.get(entity.world);
     }
 
     public static int getEvolutionPhase(EntityLivingBase entity) {
         return getSaveData(entity).getEvolutionPhase(entity.world.provider.getDimension());
+    }
+
+    /**
+     * Only loaded if SRPMixins is present
+     */
+    private static class SRPMixinsCompat {
+        private static SRPSaveData getSaveData(EntityLivingBase entity) {
+            return SRPSaveDataInterface.get(entity.world, entity instanceof EntityPlayer ? (EntityPlayer) entity : null, entity.getPosition());
+        }
     }
 }
