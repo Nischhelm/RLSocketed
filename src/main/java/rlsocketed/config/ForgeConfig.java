@@ -1,5 +1,7 @@
 package rlsocketed.config;
 
+import fermiumbooter.FermiumRegistryAPI;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
@@ -11,7 +13,18 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Config(modid = RLSocketed.MODID)
+@MixinConfig(name = RLSocketed.MODID, classloadEarly = true)
 public class ForgeConfig {
+
+    static {
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.lycanitesmobs.json", () -> FermiumRegistryAPI.isModPresent("lycanitesmobs"));
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.infernalmobs.json", () -> FermiumRegistryAPI.isModPresent("infernalmobs"));
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.dldungeons.json", () -> FermiumRegistryAPI.isModPresent("dldungeonsjbg"));
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.roguelike.json", () -> FermiumRegistryAPI.isModPresent("roguelike"));
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.reccomplex.json", () -> FermiumRegistryAPI.isModPresent("reccomplex"));
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.battletowers.json", () -> FermiumRegistryAPI.isModPresent("battletowers"));
+        FermiumRegistryAPI.enqueueMixin("mixins.rlsocketed.elenaidodge.json", () -> FermiumRegistryAPI.isModPresent("elenaidodge"));
+    }
 
     @Config.Comment({
             "Remove or modify rolls of these socketable item types.",

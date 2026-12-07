@@ -19,7 +19,7 @@ import rlsocketed.gemeffects.TemperatureEffect;
         version = RLSocketed.VERSION,
         dependencies = "required-after:socketed;" +
                        "after:socketedstandardexpansion;" +
-                       "required-after:fermiumbooter;"
+                       "required-after:fermiumbooter@[1.6.4,);"
 )
 public class RLSocketed {
 
